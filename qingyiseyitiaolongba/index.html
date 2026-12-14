@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清一色一条龙_麻将玩法规则_牌型解析技巧</title>
+<meta name="description" content="清一色一条龙麻将牌型详解，含清一色一条龙牌型构成、胡牌规则、计分标准、实战拆牌思路与常见误区，帮助牌友快速掌握清一色一条龙玩法。">
+<meta name="keywords" content="清一色一条龙,麻将玩法,牌型解析,胡牌规则">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.qingyisetiaolong.example/">
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-dark:#134a3c;
+  --brand-light:#3f9c82;
+  --accent:#d98a2b;
+  --ink:#1b2422;
+  --ink-soft:#4a5a56;
+  --line:#d7e3df;
+  --bg:#f3f8f6;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(19,74,60,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:999}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.logo{
+  font-size:clamp(19px,1.15rem + .5vw,24px);
+  font-weight:800;letter-spacing:.04em;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.logo::before{
+  content:"";
+  width:12px;height:12px;border-radius:3px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:8px 14px;font-size:.95rem;cursor:pointer;
+}
+#primary-nav ul{
+  list-style:none;display:flex;gap:clamp(10px,1.6vw,24px);margin:0;padding:0;
+}
+#primary-nav a{
+  font-size:.95rem;font-weight:600;color:var(--ink-soft);
+  padding:6px 2px;border-bottom:2px solid transparent;display:inline-block;
+  transition:color .2s,border-color .2s;
+}
+#primary-nav a:hover,#primary-nav a:focus-visible{color:var(--brand-dark);border-color:var(--brand-light);text-decoration:none}
+#primary-nav a.active{color:var(--brand-dark);border-color:var(--accent)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(circle at 82% 18%,rgba(217,138,43,.20),transparent 55%),
+    linear-gradient(160deg,#0f4335 0%,#1f6f5c 55%,#2f8c74 100%);
+  color:#eaf6f2;
+  padding:clamp(38px,6vw,76px) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{
+  font-size:clamp(27px,1.4rem + 2.4vw,48px);
+  line-height:1.25;margin:0 0 16px;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:#ffd79a}
+.hero p.lead{font-size:clamp(15px,1rem + .3vw,18px);color:#d3e9e2;margin:0 0 22px;max-width:600px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#3a2200}
+.btn-primary:hover{background:#e79a41;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22);text-decoration:none}
+.btn-ghost{background:transparent;color:#eaf6f2;border-color:rgba(234,246,242,.55)}
+.btn-ghost:hover{background:rgba(234,246,242,.14);transform:translateY(-2px);text-decoration:none}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;max-width:520px}
+.fact{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 10px;text-align:center}
+.fact b{display:block;font-size:clamp(17px,1rem + .6vw,24px);color:#ffd79a}
+.fact span{font-size:.8rem;color:#cfe6df}
+.tile-board{
+  display:grid;grid-template-columns:repeat(9,1fr);gap:6px;
+  background:rgba(0,0,0,.16);padding:14px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.14);
+}
+.tile{
+  aspect-ratio:2/3;background:linear-gradient(180deg,#fffdf6,#e9e3d2);
+  border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 -3px 0 rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(11px,.6rem + .5vw,18px);font-weight:800;color:var(--brand-dark);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.tile:nth-child(3n){color:#a8432b}
+.tile:hover{transform:translateY(-6px) rotate(-2deg);box-shadow:0 12px 18px rgba(0,0,0,.32)}
+.tile.win{background:linear-gradient(180deg,#fff2d8,#f0cf8e);color:#8a4a00}
+
+/* sections */
+section{padding:clamp(36px,5.5vw,70px) 0;scroll-margin-top:78px}
+section:nth-of-type(even){background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:clamp(20px,3vw,34px)}
+.sec-head h2{
+  font-size:clamp(21px,1.2rem + 1.1vw,32px);margin:0 0 12px;color:var(--brand-dark);line-height:1.3;
+}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);background:#e4f2ed;border-radius:999px;padding:4px 12px;margin-bottom:10px;
+}
+.sec-head p{margin:0;color:var(--ink-soft)}
+h3{font-size:clamp(17px,1rem + .5vw,21px);color:var(--brand-dark);margin:0 0 10px}
+
+/* grid cards */
+.grid{display:grid;gap:clamp(14px,2vw,22px)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(16px,2vw,24px);box-shadow:0 2px 10px rgba(19,74,60,.05);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd8d0}
+.card p{color:var(--ink-soft);margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.card .tag{
+  display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-dark);
+  background:#e8f3ef;border-radius:6px;padding:3px 9px;margin-bottom:10px;
+}
+.card figure{margin:0 0 14px;border-radius:10px;overflow:hidden;background:#e8f3ef}
+.card figure img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.card:hover figure img{transform:scale(1.05)}
+
+/* filters */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:7px 15px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:8px;flex:1 1 240px;max-width:340px}
+.search-box input{
+  flex:1;min-width:0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+  font-size:.92rem;background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#8b9c97}
+.search-box button{
+  padding:10px 16px;border-radius:10px;border:0;background:var(--brand-dark);color:#fff;
+  font-weight:700;font-size:.9rem;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand)}
+.result-hint{font-size:.86rem;color:var(--ink-soft);margin:0 0 16px;min-height:1.4em}
+.empty{
+  grid-column:1/-1;text-align:center;padding:32px;border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--ink-soft);background:#fbfefd;
+}
+.card.is-hidden{display:none}
+
+/* score table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.93rem}
+caption{text-align:left;padding:14px 16px;color:var(--ink-soft);font-size:.88rem}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#e8f3ef;color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f6fbf9}
+tbody tr:last-child td{border-bottom:0}
+td b{color:var(--brand-dark)}
+
+/* steps */
+.steps{counter-reset:step;display:grid;gap:14px}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px 18px 66px;counter-increment:step;
+  transition:border-color .2s,box-shadow .2s;
+}
+.step:hover{border-color:var(--brand-light);box-shadow:var(--shadow)}
+.step::before{
+  content:counter(step);
+  position:absolute;left:18px;top:18px;
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;
+}
+.step h3{font-size:1.02rem;margin:0 0 6px}
+.step p{margin:0;color:var(--ink-soft)}
+
+/* faq */
+.faq-list{display:grid;gap:10px}
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:0;overflow:hidden;transition:border-color .2s,box-shadow .2s;
+}
+details.faq[open]{border-color:var(--brand-light);box-shadow:0 6px 18px rgba(19,74,60,.08)}
+details.faq summary{
+  list-style:none;cursor:pointer;padding:15px 50px 15px 18px;font-weight:700;color:var(--brand-dark);
+  position:relative;font-size:.98rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{
+  content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:50%;background:#e8f3ef;color:var(--brand-dark);
+  display:flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;
+  transition:transform .2s,background .2s;
+}
+details.faq[open] summary::after{content:"−";transform:translateY(-50%) rotate(180deg);background:var(--brand);color:#fff}
+.faq-body{padding:0 18px 16px;color:var(--ink-soft);font-size:.95rem}
+
+/* article / news */
+.news-list{display:grid;gap:14px}
+.news-item{
+  display:grid;grid-template-columns:104px 1fr;gap:16px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);padding:14px;
+  transition:transform .2s,box-shadow .2s;
+}
+.news-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.news-item img{width:104px;height:78px;object-fit:cover;border-radius:9px}
+.news-item h3{font-size:1rem;margin:0 0 6px}
+.news-item p{margin:0 0 6px;color:var(--ink-soft);font-size:.9rem}
+.news-meta{font-size:.8rem;color:#7d8f8a}
+
+/* engagement bar */
+.engage{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px;
+  padding:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+}
+.engage button{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#f1f8f5;border:1px solid var(--line);color:var(--brand-dark);
+  padding:9px 16px;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:background .18s,border-color .18s,transform .18s,color .18s;
+}
+.engage button:hover{background:#e2f1eb;border-color:var(--brand-light);transform:translateY(-2px)}
+.engage button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.engage .count{font-variant-numeric:tabular-nums}
+.engage .spacer{flex:1}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#eaf6f2;padding:11px 20px;border-radius:999px;
+  font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;max-width:88vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+#toTop{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(19,74,60,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:150;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* footer */
+footer.site{
+  background:#0f3b30;color:#c9e2da;padding:clamp(32px,5vw,56px) 0 22px;margin-top:0;
+}
+footer.site h3{color:#fff;font-size:1.02rem;margin-bottom:12px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:clamp(18px,3vw,36px)}
+footer.site a{color:#c9e2da;font-size:.92rem}
+footer.site a:hover{color:#ffd79a}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot-about p{font-size:.92rem;color:#a9c8be;margin:0 0 12px}
+.foot-bottom{
+  border-top:1px solid rgba(201,226,218,.18);margin-top:26px;padding-top:16px;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.84rem;color:#96b8ae;
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .tile-board{max-width:560px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  #primary-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(19,74,60,.12);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  #primary-nav.open{max-height:340px}
+  #primary-nav ul{flex-direction:column;gap:0;padding:8px 0}
+  #primary-nav li{border-bottom:1px solid var(--line)}
+  #primary-nav li:last-child{border-bottom:0}
+  #primary-nav a{display:block;padding:13px clamp(14px,3vw,28px);border-bottom:0}
+  #primary-nav a:hover{background:#f1f8f5}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-facts{grid-template-columns:repeat(3,1fr);max-width:100%}
+  .tile-board{gap:4px;padding:10px}
+  .news-item{grid-template-columns:1fr}
+  .news-item img{width:100%;height:150px}
+  .foot-grid{grid-template-columns:1fr}
+  .engage .spacer{display:none}
+  .engage button{flex:1 1 46%;justify-content:center}
+}
+@media (max-width:420px){
+  .hero-facts{grid-template-columns:1fr}
+  .tile:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.qingyisetiaolong.example/#website",
+      "url":"https://www.qingyisetiaolong.example/",
+      "name":"清一色一条龙",
+      "description":"清一色一条龙麻将牌型专题站，系统讲解牌型构成、胡牌规则、计分标准与实战拆牌思路。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.qingyisetiaolong.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.qingyisetiaolong.example/#org",
+      "name":"清一色一条龙牌型研究室",
+      "url":"https://www.qingyisetiaolong.example/",
+      "areaServed":"中国",
+      "knowsAbout":["清一色一条龙","麻将牌型","胡牌规则","麻将计分"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"清一色一条龙需要多少张牌？",
+          "acceptedAnswer":{"@type":"Answer","text":"标准手牌为十四张：九张同花色序牌组成一条龙（一二三、四五六、七八九），其余五张由该花色的对子与顺子或刻子补齐。"}
+        },
+        {
+          "@type":"Question",
+          "name":"清一色一条龙为什么番数高？",
+          "acceptedAnswer":{"@type":"Answer","text":"它同时占用两种稀缺牌型：同一花色贯通九个连续数字，且全部手牌限定在同一花色，凑成难度远高于普通胡牌，因此番数叠加可观。"}
+        },
+        {
+          "@type":"Question",
+          "name":"做清一色一条龙要吃碰吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"多数场次建议门清做牌，保留变化与番值；只有在四五六或中段牌被扣死时，才考虑吃牌加速，但会降低番数。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="清一色一条龙首页">清一色一条龙</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">菜单</button>
+    <nav id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">牌型概论</a></li>
+        <li><a href="#rule">规则计分</a></li>
+        <li><a href="#arena">牌型图鉴</a></li>
+        <li><a href="#case">拆牌思路</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#news">牌桌资讯</a></li>
+        <li><a href="#contact">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">清一色一条龙：把<em>同花色九连</em>打到极致的胡牌艺术</h1>
+      <p class="lead">清一色一条龙是麻将里辨识度最高、成就感最强的高级牌型之一。它要求整副手牌只使用一种花色，并且完整覆盖从一到九的九张序牌。本站围绕清一色一条龙的牌型构成、胡牌规则、计分标准、拆牌顺序与实战误区，做系统、克制、可落地的整理，帮你把玄学变成可复用的牌理。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rule">查看规则计分</a>
+        <a class="btn btn-ghost" href="#case">学习拆牌思路</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>14</b><span>张标准手牌</span></div>
+        <div class="fact"><b>1</b><span>种限定花色</span></div>
+        <div class="fact"><b>9</b><span>张连续序牌</span></div>
+      </div>
+    </div>
+    <div class="tile-board" aria-hidden="true">
+      <div class="tile">一</div><div class="tile">二</div><div class="tile">三</div>
+      <div class="tile">四</div><div class="tile">五</div><div class="tile">六</div>
+      <div class="tile">七</div><div class="tile">八</div><div class="tile win">九</div>
+      <div class="tile">五</div><div class="tile">五</div><div class="tile">四</div>
+      <div class="tile">六</div><div class="tile win">七</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro" aria-labelledby="intro-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">牌型概论</span>
+      <h2 id="intro-title">什么是清一色一条龙，它凭什么难</h2>
+      <p>理解清一色一条龙，先要理解它由两个条件同时成立：清一色负责“窄”，一条龙负责“长”。前者把所有牌压缩进单一花色，后者要求这个花色里的九个数字全部到场。两个条件互相牵制，缺一不可。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag">清一色</span>
+        <h3>单一花色的约束</h3>
+        <p>整手十四张牌只使用万、条、筒中的一种，不夹杂任何字牌。单花色意味着进张效率高、牌型延展快，但也意味着一旦同花色被对手扣牌，你的调整空间几乎为零。</p>
+        <p>清一色本身就有稳定番值，是许多番型的基础载体；在此基础上叠加一条龙，牌型立刻升格为稀缺层级。</p>
+      </article>
+      <article class="card">
+        <span class="tag">一条龙</span>
+        <h3>贯通九张的连续性</h3>
+        <p>一至九的九张序牌必须完整出现，常见组合是“一二三 + 四五六 + 七八九”三副顺子，或通过七连刻、嵌张等变形实现同等覆盖。</p>
+        <p>一条龙的难点在于中段牌：四、五、六往往被各家优先扣住，导致牌路在中间断裂，这也是清一色一条龙成功率偏低的核心原因。</p>
+      </article>
+      <article class="card">
+        <span class="tag">叠加逻辑</span>
+        <h3>为什么番数可观</h3>
+        <p>清一色与一条龙属于两种独立牌型，计分时通常各自计番再叠加，部分场次还会额外给出组合加成。</p>
+        <p>难度的来源不是规则，而是概率：单一花色加九连覆盖，使做牌窗口被压得很窄，因此清一色一条龙在实战中属于可遇不可求的高阶目标。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RULE -->
+<section id="rule" aria-labelledby="rule-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">规则计分</span>
+      <h2 id="rule-title">清一色一条龙的构成、条件与计分对照</h2>
+      <p>不同地区的麻将规则在番值与细节上存在差异，下面以常见的地方场次为参照，梳理清一色一条龙的构成要件与计分方式，实际对局以当地规则为准。</p>
+    </div>
+    <div class="grid grid-2" style="margin-bottom:24px">
+      <article class="card">
+        <h3>十四张怎么拆</h3>
+        <p>标准清一色一条龙由“九张龙牌 + 五张补齐牌”组成。九张龙牌可拆成三副顺子；剩余五张的经典形态是“一对将牌 + 一副顺子”，例如五五 + 四五六。</p>
+        <p>因此一手完整示例为：一二三、四五六、七八九，加上四五六与五五，全部集中在同一花色。做牌时，前九张是骨架，后五张是呼吸空间，千万别为了保骨架而把将牌打掉。</p>
+      </article>
+      <article class="card">
+        <h3>胡牌方式与附加条件</h3>
+        <p>清一色一条龙可以通过自摸与点炮两种方式完成，多数场次自摸会额外加番。门清做牌通常保留完整番值，吃碰后可能被折损，因此在有把握的前提下应尽量保持门清。</p>
+        <p>需要注意的是，字牌与风牌一律不可入牌，任何一张混入都会破坏清一色；听牌阶段的每一次切牌，都要围绕“保花色纯度”来判断。</p>
+      </article>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>清一色一条龙相关牌型计分对照（常见场次参考，具体以当地规则为准）</caption>
+        <thead>
+          <tr><th scope="col">牌型</th><th scope="col">构成要点</th><th scope="col">参考番值</th><th scope="col">出现难度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>清一色</b></td><td>十四张全为同一花色，不含字牌</td><td>6 番</td><td>中等偏高</td></tr>
+          <tr><td><b>一条龙</b></td><td>同一花色一至九完整出现</td><td>4 番</td><td>中等</td></tr>
+          <tr><td><b>清一色一条龙</b></td><td>两种牌型叠加，全部集中于单花色</td><td>10 番起</td><td>高</td></tr>
+          <tr><td><b>清一色一条龙（门清自摸）</b></td><td>叠加门清与自摸加成</td><td>视场次加 1–2 番</td><td>极高</td></tr>
+          <tr><td><b>清一色平胡</b></td><td>无龙，只保单一花色</td><td>6 番</td><td>中等</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="engage" aria-label="互动操作">
+      <button type="button" id="likeBtn" aria-pressed="false">👍 有帮助 <span class="count" id="likeCount">128</span></button>
+      <button type="button" id="favBtn" aria-pressed="false">⭐ 收藏本篇</button>
+      <button type="button" id="copyBtn">🔗 复制链接</button>
+      <button type="button" id="shareBtn">📤 分享给牌友</button>
+      <span class="spacer"></span>
+      <button type="button" id="reportBtn">🚩 内容纠错</button>
+    </div>
+  </div>
+</section>
+
+<!-- ARENA -->
+<section id="arena" aria-labelledby="arena-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">牌型图鉴</span>
+      <h2 id="arena-title">七种清一色一条龙的常见牌型变体</h2>
+      <p>清一色一条龙并非只有一种长相。同样满足九连覆盖与单一花色，补齐牌的不同组合会带来完全不同的听牌节奏与安全边际。下面的图鉴按做牌难度排序，可自行筛选。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="按牌型筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="顺子" aria-pressed="false">顺子型</button>
+        <button class="chip" type="button" data-filter="刻子" aria-pressed="false">刻子型</button>
+        <button class="chip" type="button" data-filter="七连" aria-pressed="false">七连刻</button>
+        <button class="chip" type="button" data-filter="嵌张" aria-pressed="false">嵌张型</button>
+      </div>
+      <form class="search-box" role="search" id="searchForm">
+        <label for="q" class="skip">搜索牌型</label>
+        <input id="q" type="search" placeholder="搜索牌型名称或关键词…" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+    <p class="result-hint" id="resultHint" role="status" aria-live="polite"></p>
+
+    <div class="grid grid-3" id="patternGrid">
+      <article class="card" data-tags="顺子" data-key="三顺子标准型 清一色一条龙 基础">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙三顺子标准型牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">三顺子标准型</span>
+        <h3>标准骨架：三条顺子</h3>
+        <p>一二三、四五六、七八九三副顺子构成龙身，再补一副顺子与一对将牌。最经典也最直观，适合作为练习清一色一条龙的第一副模板。</p>
+      </article>
+      <article class="card" data-tags="刻子" data-key="刻子加强型 清一色一条龙 高分">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1518449250952-9c4b6e5b7f2e?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙刻子加强型牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">刻子加强型</span>
+        <h3>用刻子补齐余数</h3>
+        <p>在九张龙牌之外补入一组刻子，例如七七八八八九九的变形拼接，牌面更厚实，但要求同点牌余量充足，必须在牌局中段前完成布局。</p>
+      </article>
+      <article class="card" data-tags="七连" data-key="七连刻变体 清一色一条龙 特殊">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙七连刻变体牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">七连刻变体</span>
+        <h3>连续七刻的极限形态</h3>
+        <p>由连续七个点数各成刻子，天然覆盖一至九的多数数字，再以顺子补足缺口，是清一色一条龙中视觉冲击最强也最难完成的一类。</p>
+      </article>
+      <article class="card" data-tags="嵌张" data-key="中段嵌张型 清一色一条龙 听牌">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙中段嵌张型听牌示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">中段嵌张型</span>
+        <h3>嵌张听牌的中段博弈</h3>
+        <p>四五与七八之间的空位是最典型的嵌张听口。做清一色一条龙时，中段嵌张常被对手扣住，需要提前评估余张数量再决定是否坚持。</p>
+      </article>
+      <article class="card" data-tags="顺子" data-key="双顺补将型 清一色一条龙 高嵌">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙双顺补将型牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">双顺补将型</span>
+        <h3>高嵌位顺子补尾</h3>
+        <p>以六七八、七八九等高段顺子补齐结构，将牌落在中段对子上。优点是高段牌相对安全，缺点是低段数字若被清空，龙身难以闭合。</p>
+      </article>
+      <article class="card" data-tags="刻子" data-key="将牌双刻型 清一色一条龙 变化">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙将牌双刻型牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">将牌双刻型</span>
+        <h3>对子与刻子的双线保留</h3>
+        <p>同时保留两个对子作为将牌备选，牌型变化更多、听口也更宽。这种清一色一条龙打法容错率高，适合牌运一般但仍想冲刺的牌友。</p>
+      </article>
+      <article class="card" data-tags="七连 嵌张" data-key="九莲近似型 清一色一条龙 稀有">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1470137237906-d8a4f71e1966?auto=format&fit=crop&w=640&q=60" alt="清一色一条龙九莲近似型牌面示意" loading="lazy" width="640" height="400">
+        </figure>
+        <span class="tag">九莲近似型</span>
+        <h3>接近九连宝灯的骨架</h3>
+        <p>以一至九各一张为底，多出的一与九各成对子，天然覆盖全长。虽然不构成九莲宝灯，但它本身就是清一色一条龙最稳的骨架结构之一。</p>
+      </article>
+      <div class="empty" id="emptyState" hidden>没有找到匹配的牌型，试试“顺子”“刻子”“嵌张”等关键词。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section id="case" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">拆牌思路</span>
+      <h2 id="case-title">清一色一条龙的五步拆牌法</h2>
+      <p>清一色一条龙不是靠运气拼出来的，而是靠固定的判断顺序一层层推进。下面五步按时间线排列，从开局定调一直走到听牌取舍。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>第一步：定花色，越早越好</h3>
+        <p>开局三巡内判断哪一门花色进张最顺，通常看同花色的搭子数量与孤张分布。一旦确定主攻清一色一条龙，就要果断放弃另外两门的所有进张，犹豫是最贵的成本。</p>
+      </article>
+      <article class="step">
+        <h3>第二步：找龙尾，先锁两端</h3>
+        <p>一条龙的两个端点一与九最容易被忽略，却也最容易被舍出。手里的单张一或九不要急着打，它们往往决定了清一色一条龙的骨架能否闭合。</p>
+      </article>
+      <article class="step">
+        <h3>第三步：护中段，四五六是命门</h3>
+        <p>四、五、六是整副牌的中枢。手里若已成型四五、五六这类搭子，优先处理孤张字牌与其他花色，把中段的余量留给后续进张。</p>
+      </article>
+      <article class="step">
+        <h3>第四步：留变化，别急着定型</h3>
+        <p>牌局中盘不要过早把顺子固定死。保留一个对子与一个搭子并存的结构，既能补将也能转向，是清一色一条龙最常见的“呼吸口”。</p>
+      </article>
+      <article class="step">
+        <h3>第五步：听牌前算余张，该转就转</h3>
+        <p>听牌前统计关键张的剩余数量：若中段嵌张余张少于两张，继续硬做清一色一条龙的期望值已经很低，此时转向清一色平胡或小牌收手，是理性的选择。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">常见问答</span>
+      <h2 id="faq-title">关于清一色一条龙的三个高频疑问</h2>
+      <p>以下问题来自牌友交流中最常被提及的困惑，答案按通行规则给出，供对局时快速对照。</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>清一色一条龙需要多少张牌？能不能碰牌？</summary>
+        <div class="faq-body">
+          <p>标准形态为十四张：九张龙牌组成一二三、四五六、七八九，再补一对将牌与一副顺子。关于碰牌，多数场次允许，但吃碰会影响门清加成，导致清一色一条龙的最终番值下降，因此更推荐门清做牌。</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>手里已经有清一色的雏形，还差一条龙，要不要强行做？</summary>
+        <div class="faq-body">
+          <p>判断依据是“余张与巡目”。如果牌局已过半、中段关键张剩余不足两张，强行做清一色一条龙成功率会很低。此时可以保留清一色目标，但放弃一条龙的完整性，先用清一色稳定收分。</p>
+        </div>
+      </details>
+      <details class="faq">
+        <summary>清一色一条龙和九莲宝灯是什么关系？</summary>
+        <div class="faq-body">
+          <p>九莲宝灯是清一色一条龙的极限分支：同样要求单花色覆盖一至九，额外要求一与九成对、二至八各一张形成特殊结构。它比清一色一条龙更稀有，因此番值通常按特殊牌型单独处理。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" aria-labelledby="news-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">牌桌资讯</span>
+      <h2 id="news-title">清一色一条龙的近期动态与实战观察</h2>
+      <p>整理近一段时间里与清一色一条龙相关的规则讨论、牌局统计与打法趋势，帮助你把握当前牌桌风向。</p>
+    </div>
+    <div class="news-list">
+      <article class="news-item">
+        <img src="https://images.unsplash.com/photo-1533237264985-ee62f6d342bb?auto=format&fit=crop&w=320&q=60" alt="牌友围桌讨论清一色一条龙规则" loading="lazy" width="320" height="240">
+        <div>
+          <h3>地方场次普遍上调清一色一条龙番值</h3>
+          <p>多地牌友反馈，在近期的地方规则修订中，清一色一条龙的计番方式更趋细化，门清自摸与组合加成被明确区分，做牌策略也随之更看重前中期的花色定型。</p>
+          <p class="news-meta">2026-11-28 · 规则观察</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=320&q=60" alt="牌桌旁记录清一色一条龙失败牌局" loading="lazy" width="320" height="240">
+        <div>
+          <h3>统计显示：中段嵌张是清一色一条龙最大拦路虎</h3>
+          <p>在多组友人牌局的记录中，四、五、六三张的缺失成为清一色一条龙失败的最主要原因。提前保留中段搭子、避免过早定型，被普遍认为是提高成功率的关键动作。</p>
+          <p class="news-meta">2026-11-19 · 数据观察</p>
+        </div>
+      </article>
+      <article class="news-item">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=320&q=60" alt="牌友复盘中盘转向清一色平胡的策略" loading="lazy" width="320" height="240">
+        <div>
+          <h3>“及时转向”成为清一色一条龙热门讨论话题</h3>
+          <p>不少牌友开始强调做牌过程中的退出机制：当龙身关键张被连续打出或扣死时，保留清一色而去掉一条龙的执念，用稳定的小番收分，反而在本季胜率上更占优势。</p>
+          <p class="news-meta">2026-11-07 · 打法讨论</p>
+        </div>
+      </article>
+    </div>
+    <div class="engage" style="margin-top:26px">
+      <button type="button" id="likeBtn2" aria-pressed="false">👍 资讯有用 <span class="count" id="likeCount2">64</span></button>
+      <button type="button" id="shareBtn2">📤 分享资讯</button>
+      <span class="spacer"></span>
+      <button type="button" id="typoBtn">✍️ 提交补充</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">关于我们</span>
+      <h2 id="contact-title">清一色一条龙牌型研究室</h2>
+      <p>我们是一群长期整理麻将牌理的业余研究者，专注清一色一条龙等高级牌型的规则梳理与实战拆解。站内所有牌型图与拆牌步骤均按通行规则整理，供学习交流使用，请勿用于任何形式的赌博活动。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>内容方向</h3>
+        <p>集中解读清一色一条龙的构成条件、计分差异、听牌节奏与常见误区，并持续更新地方规则变动带来的影响。</p>
+      </article>
+      <article class="card">
+        <h3>更新频率</h3>
+        <p>牌型图鉴与拆牌思路按月维护，牌桌资讯按事件更新，最近一次整理时间为 2026 年 12 月 3 日。</p>
+      </article>
+      <article class="card">
+        <h3>欢迎交流</h3>
+        <p>如果你在实战中遇到特别的清一色一条龙牌例，或有规则细节想核对，可通过下方入口提交，我们会挑出代表案例补充进图鉴。</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" href="#top" style="color:#fff">清一色一条龙</a>
+        <p style="margin-top:12px">专注单花色九连牌型的研究整理，用清晰的规则和克制的表达讲清清一色一条龙。</p>
+      </div>
+      <div>
+        <h3>牌型导航</h3>
+        <ul>
+          <li><a href="#intro">清一色一条龙概论</a></li>
+          <li><a href="#rule">构成与计分规则</a></li>
+          <li><a href="#arena">七种牌型变体</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习路径</h3>
+        <ul>
+          <li><a href="#case">五步拆牌法</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#news">牌桌资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>站点信息</h3>
+        <ul>
+          <li><a href="#contact">关于研究室</a></li>
+          <li><a href="#contact">案例提交</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 清一色一条龙牌型研究室 · 内容仅供学习交流，严禁赌博</span>
+      <span>更新于 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- mobile nav ---------- */
+  var navBtn = document.querySelector('.nav-toggle');
+  var navEl = document.getElementById('primary-nav');
+  navBtn.addEventListener('click', function(){
+    var open = navEl.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navBtn.textContent = open ? '收起' : '菜单';
+  });
+  navEl.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navEl.classList.remove('open');
+      navBtn.setAttribute('aria-expanded','false');
+      navBtn.textContent = '菜单';
+    }
+  });
+
+  /* ---------- active nav on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(navEl.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncActive(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  var rafPending = false;
+  window.addEventListener('scroll', function(){
+    if(!rafPending){
+      rafPending = true;
+      requestAnimationFrame(function(){
+        syncActive();
+        rafPending = false;
+      });
+    }
+  }, {passive:true});
+
+  /* ---------- back to top ---------- */
+  var topBtn = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- like buttons ---------- */
+  function setupLike(btnId, countId){
+    var btn = document.getElementById(btnId);
+    var cnt = document.getElementById(countId);
+    if(!btn || !cnt) return;
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      var base = on ? -1 : 1;
+      cnt.textContent = String(parseInt(cnt.textContent,10) + base);
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      toast(on ? '已取消点赞' : '感谢你的认可，已点赞');
+    });
+  }
+  setupLike('likeBtn','likeCount');
+  setupLike('likeBtn2','likeCount2');
+
+  /* ---------- favorite ---------- */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    favBtn.textContent = on ? '⭐ 收藏本篇' : '✅ 已收藏';
+    toast(on ? '已取消收藏' : '已收藏本篇，可在个人页查看');
+  });
+
+  /* ---------- copy link ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制，快去分享'); }, function(){ toast('复制失败，请手动复制地址栏'); });
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        toast('链接已复制，快去分享');
+      }catch(err){ toast('复制失败，请手动复制地址栏'); }
+    }
+  });
+
+  /* ---------- share ---------- */
+  function doShare(){
+    var data = {title:'清一色一条龙牌型解析', text:'清一色一条龙的构成与计分，一篇看懂', url: window.location.href};
+    if(navigator.share){
+      navigator.share(data).then(function(){ toast('分享完成，感谢推荐'); }, function(){ toast('分享已取消'); });
+    } else {
+      toast('请复制链接后分享给牌友');
+    }
+  }
+  document.getElementById('shareBtn').addEventListener('click', doShare);
+  document.getElementById('shareBtn2').addEventListener('click', doShare);
+
+  /* ---------- report / typo ---------- */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    toast('已收到内容纠错反馈，我们会尽快核对');
+  });
+  document.getElementById('typoBtn').addEventListener('click', function(){
+    toast('补充入口已开启，感谢你的牌例分享');
+  });
+
+  /* ---------- filter + search ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#patternGrid .card'));
+  var emptyState = document.getElementById('emptyState');
+  var hint = document.getElementById('resultHint');
+  var searchForm = document.getElementById('searchForm');
+  var qInput = document.getElementById('q');
+  var activeFilter = 'all';
+  var lastQuery = '';
+
+  function apply(){
+    var kw = lastQuery.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '');
+      var key = (card.getAttribute('data-key') || '') + ' ' + card.textContent;
+      var tagOk = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var kwOk = !kw || key.toLowerCase().indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.classList.toggle('is-hidden', !show);
+      if(show) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+    if(shown === 0){
+      hint.textContent = '未找到匹配的牌型，请调整筛选条件或关键词。';
+    } else if(shown === cards.length){
+      hint.textContent = '当前显示全部 ' + cards.length + ' 种清一色一条龙牌型变体。';
+    } else {
+      hint.textContent = '筛选结果：共 ' + shown + ' 种牌型符合条件。';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      lastQuery = qInput.value;
+      apply();
+    });
+  });
+
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    lastQuery = qInput.value;
+    apply();
+    toast(lastQuery.trim() ? '已按“' + lastQuery.trim() + '”筛选牌型' : '已显示全部牌型');
+  });
+
+  qInput.addEventListener('input', function(){
+    lastQuery = qInput.value;
+    apply();
+  });
+
+  apply();
+  syncActive();
+})();
+</script>
+</body>
+</html>
